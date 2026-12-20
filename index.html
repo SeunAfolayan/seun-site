@@ -15,6 +15,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://seunafolayan.vercel.app/img/og.jpg">
 <meta name="theme-color" content="#A9C0CB">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <!-- Vercel Web Analytics: works once deployed on Vercel with Analytics switched on -->
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -74,7 +77,7 @@ h3{font:400 12px var(--type);color:var(--ox);margin:30px 0 8px;opacity:.85}
  <p class="thesis">Culture creates value. Capital decides <em>who keeps it.</em></p>
  <p class="sub">I build products, rooms and communities that help women and Africans own more of what they create.</p>
  <p class="tag">Lagos – London. Editor, operator, host.</p>
- <div class="acts"><a class="btn fill" href="#work">Work with me</a><a class="btn" href="https://shayaf.substack.com/" target="_blank" rel="noopener">Read</a></div>
+ <div class="acts"><a class="btn fill" href="#work">Work with me</a><a class="btn" href="https://shayaf.substack.com/archive" target="_blank" rel="noopener">Essays archive</a></div>
  <div class="icons" id="icons"></div>
 </div></header>
 
@@ -298,7 +301,9 @@ form{margin-top:10px}
  .work .col>*{grid-column:1}
  .work .col>.vids{grid-column:2;grid-row:1/span 4;margin:0}
  .work .col>.vnav{grid-column:2;grid-row:5;align-self:start}
- .work .shot{flex:0 0 calc((100% - 16px)/3)}
+ .work .col>.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible}
+ .work .shot{flex:none;width:100%}
+ .work .col>.vnav{display:none}
  .enq .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:72px;align-items:start}
  .enq .col>*{grid-column:1}
  .enq .col>form{grid-column:2;grid-row:1/span 4;margin-top:0}
@@ -311,9 +316,13 @@ form{margin-top:10px}
 <!-- ===== FOOTER (plum) ===== -->
 <style>
 .foot{background:var(--fig);color:var(--gold);font-size:12px}
-.foot .col{display:flex;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:30px}
+.foot .col{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:20px;padding-bottom:28px}
+.fic{display:flex;gap:0;margin-right:-8px;flex-wrap:wrap;justify-content:flex-end}
+.fic a{width:28px!important}
+.fic a{display:grid;place-items:center;width:30px;height:30px;color:var(--gold)}
+.fic svg{width:15px;height:15px}
 </style>
-<footer class="foot"><div class="col"><span>Shay, to friends.</span><span>London · Lagos</span></div></footer>
+<footer class="foot"><div class="col"><span style="white-space:nowrap">Shay, to friends.</span><span class="fic" id="fic"></span></div></footer>
 
 <script>
 {
@@ -328,6 +337,14 @@ const icons=[
  ['Email','mailto:'+E,'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.8 6.5 12 13l8.2-6.5"/></svg>']
 ];
 $('icons').innerHTML=icons.map(([n,h,s])=>`<a href="${h}"${ext(h)} aria-label="${n}">${s}</a>`).join('');
+const more=[
+ ['TikTok','https://www.tiktok.com/@shayaf__','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1c-1.5 0-2.9-.4-4-1.2v6.4c0 3.4-2.6 5.8-5.8 5.8S5 18.6 5 15.4c0-3.4 2.9-5.9 6.3-5.6v3.2c-1.5-.3-3.1.7-3.1 2.4 0 1.4 1.1 2.6 2.6 2.6 1.6 0 2.6-1.2 2.6-2.8V3h3.2z"/></svg>'],
+ ['Threads','https://www.threads.net/@shayaf__','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16.6 11.2c-.3-2.6-1.9-4-4.4-4-1.7 0-3 .7-3.7 2"/><path d="M8.2 12.6c0-1.6 1.4-2.5 3.6-2.5 3.2 0 5.3 1.6 5.3 4.6 0 3.3-2.6 5.6-5.6 5.6-4.3 0-6.9-3-6.9-8.3S7.2 3.7 12 3.7c3.6 0 6 1.8 6.9 4.9"/><path d="M14.6 12.3c.2 2.3-.9 3.8-2.8 3.8-1.4 0-2.3-.8-2.3-1.9 0-1.4 1.3-2.2 3.4-2.2"/></svg>'],
+ ['X','https://x.com/shayaf_','<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3.5h3l-6.6 7.6 7.8 9.4h-6.1l-4.8-5.8-5.5 5.8h-3l7-7.5L2.1 3.5h6.2l4.3 5.3zm-1 15.3h1.7L7.3 5.1H5.5z"/></svg>'],
+ ['Medium','https://medium.com/@seunafolayan1999','<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="12" rx="5" ry="5.4"/><ellipse cx="15.6" cy="12" rx="2.4" ry="5"/><ellipse cx="20.5" cy="12" rx=".9" ry="4.4"/></svg>']
+];
+const all=[icons[0],icons[1],icons[2],...more,icons[3]];
+$('fic').innerHTML=all.map(([n,h,s])=>`<a href="${h}"${ext(h)} aria-label="${n}">${s}</a>`).join('');
 
 /* My world */
 const pillars=[
@@ -351,10 +368,10 @@ document.querySelector('.cnav').addEventListener('click',e=>{const b=e.target.cl
 const ap='https://podcasts.apple.com/us/podcast/';
 const W=[
  {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',h:'https://stakesummit.co'},
- {d:'Dec 2026',tag:'Hosting',t:'Stake 50',o:'Strategy · An annual list of 50 Africans in the global diaspora',st:'next',h:'https://stakesummit.co/stake-50'},
+ {d:'Dec 2026',tag:'Hosting',t:'Stake 50',o:'Strategy · An annual list of 50 Africans in the global diaspora',h:'https://stakesummit.co/stake-50'},
  {d:'Dec 2026',tag:'Podcast',t:'Africalypso: Stake Summit, Ep. 112',o:'With Fike and Somto, on ambition, ownership and what it takes to build from the diaspora',h:'https://shows.acast.com/the-africalypso-podcast/episodes/episode-112-stake-summit-ft-fike-seun-somto-many-disclaimers'},
  {d:'Nov 2026',tag:'Hosting',t:'Acquired Taste: A Salon of Candle-Making and Unconventional Investments',o:'Society Girl Capital with Aurelia Privé',h:'https://www.aureliaprive.com/acquiredtaste/rsvp'},
- {d:'Oct 2026',tag:'Speaking',t:'Future of Finance: What Happens When Everyone Has Access?',o:'Black Tech Fest, London · Panellist',h:'https://www.joinbtf.com/attend/agenda'},
+ {d:'Oct 2026',tag:'Speaking',t:'Future of Finance: What Happens When Everyone Has Access?',o:'Black Tech Fest, London · Panellist',h:'https://www.joinbtf.com/sessions/future-of-finance'},
  {d:'Sep 2026',tag:'Honour',t:'Lead Student Ambassador',o:'London Business School · Masters in Finance'},
  {d:'Aug 2026',tag:'Hosting',t:'Stake Summit, UK',o:'Strategy, co-host · London · A day on ambition, wealth and ownership for Africans in the UK',h:'https://luma.com/a5kscpbi'},
  {d:'Aug 2026',tag:'Podcast',t:'Moving Abroad, the African Immigrant Dream and the Danger of Getting Comfortable',o:"Let's Have Drinks · with Aisha Hussaini",h:'https://open.spotify.com/episode/4FijtPd9hEH7PtALek1MNs'},
@@ -377,13 +394,13 @@ const W=[
  {d:'Jan 2024',tag:'Speaking',t:'The Art of Networking',o:'ECX 4.0, University of Lagos · Speaker',h:'https://x.com/engcareerexpo/status/1748002964071927962'},
  {d:'Dec 2023',tag:'Writing',t:'Get. it. out.',o:'Substack · On taking in other people’s ideas, and putting your own back out',st:'early',h:'https://shayaf.substack.com/p/get-it-out'},
  {d:'Oct 2023',tag:'Speaking',t:'Build with Purpose',o:'Black Tech Fest, main stage · Speaker',h:'https://youtu.be/vOhYRaGLVQ8?t=279'},
- {d:'Apr–Sep 2023',tag:'Honour',t:'Women’s Career Strategies Initiative',o:'Goldman Sachs · Merit-based leadership programme on vision, presence and relationships'},
- {d:'Aug 2023',tag:'Honour',t:'GET /Speaking',o:'Women in APIs x Google · Public speaking programme for women in tech'},
+ {d:'Apr–Sep 2023',tag:'Honour',t:'Women’s Career Strategies Initiative',o:'Goldman Sachs · Selected for a merit-based leadership programme'},
+ {d:'Aug 2023',tag:'Honour',t:'GET /Speaking',o:'Women in APIs x Google · Selected for a public speaking programme'},
  {d:'Mar 2023',tag:'Podcast',t:'Software Engineering to Product at Goldman Sachs, Ep. 1',o:'Blaq Byte · Career Switcher Series',h:'https://www.buzzsprout.com/2115341/episodes/12425380-career-switcher-series-episode-1-switching-from-software-engineering-to-product-management-at-goldman-sachs-ft-seun-afolayan'},
  {d:'Nov 2022',tag:'Feature',t:'A Day in the Life',o:'Girls Talk London',h:'https://www.girlstalklondon.com/meet-shay-afolayan-product-manager-for-the-ui-toolkit-team-at-goldman-sachs/'},
  {d:'Aug 2022',tag:'Writing',t:'algorithms and lifestyle design',o:'Substack · Curating our identity in a world that actively does it for us',st:'early',h:'https://shayaf.substack.com/p/algorithms-and-lifestyle-design'},
  {d:'Feb 2022',tag:'Writing',t:'Is there more to life than this?',o:'Substack · On safe paths, daydreams and the roads not taken',st:'early',h:'https://shayaf.substack.com/p/is-there-more-to-life-than-this'},
- {d:'Jan 2022',tag:'Honour',t:'Analyst Impact Fund, semi-finalist',o:'Goldman Sachs Gives · Won $2,500 for Operation Orphan, keeping vulnerable children safe, warm and learning'},
+ {d:'Jan 2022',tag:'Honour',t:'Analyst Impact Fund, semi-finalist',o:'Goldman Sachs Gives · Our pitch for Operation Orphan, a children’s charity, received a $2,500 grant'},
  {d:'Oct 2021',tag:'Writing',t:'rabbit holes and math',o:'Substack · On comparison, and learning to love the process',st:'early',h:'https://shayaf.substack.com/p/rabbit-holes-and-math'},
  {d:'Aug 2021',tag:'Writing',t:'practice makes.. practice?',o:'Substack · How to embrace the journey in a world that values perfection',st:'early',h:'https://shayaf.substack.com/p/practice-makes-practice'},
  {d:'Jul 2021',tag:'Writing',t:'the myth of balance',o:'Substack · On living in seasons, not equal measures',st:'early',h:'https://shayaf.substack.com/p/the-myth-of-balance'},
