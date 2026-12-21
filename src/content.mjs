@@ -38,17 +38,17 @@ const PILLARS = [
 /* Partnerships: what she offers */
 const CATS = [
  ['Brand partnerships', 'Strategic brand associations, creative campaigns and long-term ambassadorships.'],
- ['Speaking', 'Keynotes and panels on technology, financial markets and wealth creation, emerging markets and the economics of culture.'],
+ ['Speaking', 'Keynotes and panels on technology, financial markets and wealth creation, and the economics of culture.'],
  ['Hosting', 'Panel moderation, fireside conversations, private dinners and curated brand experiences.']
 ];
-export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial markets', 'Wealth creation', 'Emerging markets', 'The economics of culture', 'Alternative investing'];
+export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial markets', 'Wealth creation', 'The economics of culture', 'Alternative investing'];
 
 /* Partnerships clips, in order */
 const PARTNER_CLIPS = [
  ['partner-real-estate-moderating', 'Real Estate, Real Returns?', 'Moderating'],
  ['partner-culture-as-capital-room', 'Culture as Capital', 'The room'],
- ['partner-to-all-the-girls', 'To All the Girls Who Have Moved Before', 'In conversation'],
- ['partner-dinner', 'Around the table', '']
+ ['partner-to-all-the-girls', 'TATG Podcast', 'In conversation'],
+ ['partner-dinner', 'The atmosphere', 'Candlelit dinner']
 ];
 
 /* Everything, newest first. d = date, tag = type, t = title, o = who/where/what, h = link, st = status label (shown until `until`) */
