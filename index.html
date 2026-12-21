@@ -192,36 +192,61 @@ h3{font:400 12px var(--type);color:var(--ox);margin:30px 0 8px;opacity:.85}
  <p class="kit">Media kit and rates on request.</p>
 </div></section>
 
-<!-- ===== ALL WORK (powder, filter + pages) ===== -->
+<!-- ===== WORK (powder, tabs by discipline) ===== -->
 <style>
 .allw{background:var(--powder);margin-top:0;padding:46px 0 46px}
 .allw .it,.allw .list{border-color:rgba(90,29,34,.16)}
 .allw .it b{color:var(--ox)}
-.flt{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 6px;padding:0 22px;border-bottom:1px solid rgba(90,29,34,.16)}
-.flt::-webkit-scrollbar{display:none}
-.flt button{flex:none;background:none;border:0;padding:10px 0 9px;font-size:12.5px;color:var(--fig);opacity:.6;border-bottom:1.5px solid transparent;margin-bottom:-1px;cursor:pointer;min-height:40px}
-.flt button sup{font-size:9px;margin-left:2px}
-.flt button[aria-pressed=true]{opacity:1;color:var(--ox);border-bottom-color:var(--ox)}
-.eps{grid-column:2/-1;margin:2px 0 0;display:none}
-.it.open .eps{display:block}
-.tog{background:none;border:0;padding:6px 0 0;font-size:12px;color:var(--ox);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(90,29,34,.4)}
-.ep{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid rgba(90,29,34,.12);font-size:12.5px;line-height:1.4;text-decoration:none}
-.ep:first-child{border-top:0}
-.pg{display:flex;align-items:center;justify-content:space-between;margin-top:18px;font-size:12.5px}
-.pg .of{font-size:12.5px;color:var(--ox)}
-.pg button{min-width:36px;height:36px;border-radius:11px;border:1px solid rgba(90,29,34,.3);background:none;color:var(--ox);cursor:pointer;font-size:12.5px}
-.pg button[aria-current=true]{background:var(--ox);color:var(--powder);border-color:var(--ox)}
-.pg button:disabled{opacity:.35;cursor:default}
-.pg .nums{display:flex;gap:5px;align-items:center}
-.pg .nums button{min-width:32px;height:32px;border-radius:9px}
-.pg .gap{color:var(--ox);padding:0 2px}
-.count{font-size:12px;opacity:.75}
+.count{font-size:12px;opacity:.75;margin-left:auto}
+.ktabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -22px 18px;padding:0 22px}
+.ktabs::-webkit-scrollbar{display:none}
+.ktabs button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(90,29,34,.35);background:none;font:12.5px var(--type);color:var(--ox);cursor:pointer}
+.ktabs button[aria-pressed=true]{background:var(--ox);color:var(--gold);border-color:var(--ox)}
+.kreel{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -22px;padding:0 22px;scroll-padding:0 22px}
+.kreel::-webkit-scrollbar{display:none}
+.kwc{flex:0 0 86%;scroll-snap-align:start;background:var(--fig);color:#F3EEE6;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.kwc .vis{aspect-ratio:16/9;position:relative;overflow:hidden;background:#3a2019;display:grid;place-items:center}
+.kwc video,.kwc iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.kwc .vis.yt{background:radial-gradient(circle at 50% 45%,#4a2a22,#29100C 72%)}
+.kwc .play{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--gold);background:none;display:grid;place-items:center;cursor:pointer;padding:0}
+.kwc .play::after{content:'';border-left:15px solid var(--gold);border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.kwc .cap{padding:11px 14px 13px;flex:1;text-decoration:none;color:inherit;display:block}
+.kwc .cap small{display:block;font-size:11.5px;color:var(--gold);margin-bottom:3px}
+.kwc .cap b{display:block;font:400 17px/1.22 var(--serif)}
+.kwc .cap span{display:block;font-size:11.5px;opacity:.8;margin-top:3px}
+.knv{position:absolute;right:8px;bottom:8px;display:flex;gap:6px;z-index:2}
+.knv button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(232,199,102,.8);background:rgba(41,16,12,.6);color:var(--gold);font-size:15px;line-height:1;padding:0;cursor:pointer}
+.klbl{font-size:12px;margin:16px 0 0;color:var(--ox)}
+.klbl+.list{margin-top:6px}
+.kpc{border:3px solid var(--fig);border-radius:14px;overflow:hidden;background:var(--fig);color:#F3EEE6}
+.kpc .vis{aspect-ratio:16/9;position:relative;overflow:hidden}
+.kpc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.kpc .cap{padding:12px 14px 4px}
+.kpc .cap small{font-size:11.5px;color:var(--gold)}
+.kpc .cap b{display:block;font:400 20px/1.15 var(--serif);margin:4px 0 6px}
+.kpc .cap p{margin:0;font-size:12.5px;line-height:1.5;opacity:.85}
+.kpc .eps{background:var(--powder);color:var(--fig);margin-top:12px;padding:0 14px}
+.kpc .eps .list{border-top:0}
+.kpc .tog{display:block;width:calc(100% - 28px);margin:14px;min-height:44px;background:none;border:1px solid rgba(232,199,102,.6);border-radius:12px;color:var(--gold);font:13px var(--type);cursor:pointer}
+.kess{display:block;background:var(--plum);color:#F3EEE6;border-radius:14px;padding:20px 18px 18px;text-decoration:none}
+.kess small{font-size:11.5px;color:var(--gold)}
+.kess blockquote{margin:12px 0 16px;font:13px/1.65 var(--type)}
+.kess blockquote p{margin:0 0 10px}
+.kess b{display:block;font:400 17px/1.25 var(--serif)}
+.kess span{display:block;font-size:12px;opacity:.85;margin-top:3px}
+.kacc{border-top:1px solid rgba(90,29,34,.16)}
+.kacc>button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;background:none;border:0;border-bottom:1px solid rgba(90,29,34,.16);padding:0;text-align:left;cursor:pointer;font-family:var(--type);color:var(--fig)}
+.kacc>button b{font:400 26px/1 var(--serif);color:var(--ox)}
+.kacc>button span{font-size:12px;opacity:.75}
+.kacc>button i{margin-left:auto;font-style:normal;color:var(--ox);font-size:18px;width:20px;text-align:center}
+.kacc .list{border-top:0}
+.t-credential{background:var(--moss);color:var(--gold);font-size:8px;letter-spacing:-.02em}
+.about .cred{margin-top:16px;font-size:13px}
+@media (min-width:900px){.ktabs,.kreel{margin:0 0 18px;padding:0;scroll-padding:0}.kreel{margin-bottom:0}.kwc{flex-basis:calc(50% - 5px)}}
 </style>
 <section class="allw" id="all"><div class="col">
- <h2><i style="background:var(--ox)"></i>All work<span class="n count" id="count"></span></h2>
- <div class="flt" id="flt" role="group" aria-label="Filter by type"></div>
- <div class="list" id="allist" style="border-top:0"></div>
- <div class="pg" id="pg"></div>
+ <h2><i style="background:var(--ox)"></i>Work<span class="n count" id="count"></span></h2>
+ <div id="wk"></div>
 </div></section>
 
 <!-- ===== ENQUIRE (parcel + oxblood) ===== -->
@@ -285,6 +310,7 @@ form{margin-top:10px}
  <p>A computer scientist by training, with a career spanning engineering, product, technology and financial markets.</p>
  <p>Founder of <a href="https://www.societygirlcapital.com/" target="_blank" rel="noopener">Society Girl Capital</a>, Head of Product at <a href="https://investbamboo.com" target="_blank" rel="noopener">Bamboo</a> and previously Vice President at <a href="https://www.goldmansachs.com" target="_blank" rel="noopener">Goldman Sachs</a>. Currently pursuing a Masters in Finance at <a href="https://www.london.edu" target="_blank" rel="noopener">London Business School</a>.</p>
  <p>I’ve been writing and bringing interesting women together in various capacities for almost a decade.</p>
+ <p class="cred"><a href="#all" data-goto="Credentials">Credentials →</a></p>
 </div></section>
 
 
@@ -372,16 +398,18 @@ document.querySelector('.cnav').addEventListener('click',e=>{const b=e.target.cl
 /* Everything, newest first. t = the thing itself; o = who/where; s = optional line */
 const ap='https://podcasts.apple.com/us/podcast/';
 const W=[
- {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',h:'https://stakesummit.co'},
+ {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',until:'2027-01-31T23:59:59',h:'https://stakesummit.co'},
  {d:'Dec 2026',tag:'Hosting',t:'Stake 50',o:'Strategy · An annual list of 50 Africans in the global diaspora',h:'https://stakesummit.co/stake-50'},
  {d:'Dec 2026',tag:'Podcast',t:'Africalypso: Stake Summit, Ep. 112',o:'With Fike and Somto, on ambition, ownership and what it takes to build from the diaspora',h:'https://shows.acast.com/the-africalypso-podcast/episodes/episode-112-stake-summit-ft-fike-seun-somto-many-disclaimers'},
  {d:'Nov 2026',tag:'Hosting',t:'Acquired Taste: A Salon of Candle-Making and Unconventional Investments',o:'Society Girl Capital with Aurelia Privé',h:'https://www.aureliaprive.com/acquiredtaste/rsvp'},
  {d:'Oct 2026',tag:'Speaking',t:'Future of Finance: What Happens When Everyone Has Access?',o:'Black Tech Fest, London · Panellist',h:'https://www.joinbtf.com/sessions/future-of-finance'},
+ {d:'Oct 2026',tag:'Credential',t:'Leveraged Buyout (LBO) Modeling',o:'Wall Street Prep'},
  {d:'Sep 2026',tag:'Honour',t:'Lead Student Ambassador',o:'London Business School · Masters in Finance'},
  {d:'Aug 2026',tag:'Hosting',t:'Stake Summit, UK',o:'Strategy, co-host · London · A day on ambition, wealth and ownership for Africans in the UK',h:'https://luma.com/a5kscpbi'},
  {d:'Aug 2026',tag:'Podcast',t:'Moving Abroad, the African Immigrant Dream and the Danger of Getting Comfortable',o:"Let's Have Drinks · with Aisha Hussaini",h:'https://open.spotify.com/episode/4FijtPd9hEH7PtALek1MNs'},
  {d:'Jul 2026',tag:'Hosting',t:'Real Estate, Real Returns? Practical Routes into Property Investing',o:'Society Girl Capital · with Bayo and Seun Arowolo',h:'https://luma.com/gqsg6lbr'},
  {d:'Jul 2026',tag:'Feature',t:'Meet the Team Behind Stake Summit',o:'Stake Summit',h:'https://x.com/thestakesummit/status/2074878255908172005'},
+ {d:'Apr 2026',tag:'Credential',t:'CFA Investment Foundations',o:'CFA Institute'},
  {d:'Jun 2026',tag:'Honour',t:'Women in Finance Scholarship',o:'London Business School'},
  {d:'Jun 2026',tag:'Hosting',t:'Culture as Capital: Investing in Creative Tech and Media',o:'Society Girl Capital · fireside with Waithera Chege',h:'https://luma.com/kvmf2yo1'},
  {d:'Oct 2025',tag:'Speaking',t:'Built Different: what it takes to build brilliant products and keep them secure',o:'POCIT x GitLab, London · Panellist',h:'https://luma.com/hfmi2yyu'},
@@ -413,7 +441,7 @@ const W=[
  {d:'Jan 2019',tag:'Writing',t:'Twenty Eighteen in Review',o:'Medium · Graduation, a Goldman Sachs internship and NYSC in Lagos',h:'https://medium.com/@seunafolayan1999/twenty-eighteen-in-review-29251e261633'}
 ];
 const item=(x,i)=>{
- const st=x.st?`<span class="st">${x.st}</span>`:'';
+ const st=x.st&&(!x.until||new Date()<=new Date(x.until))?`<span class="st">${x.st}</span>`:'';
  const body=`<span class="bx t-${x.tag.toLowerCase()}">${x.tag}</span><div><b>${x.t}${st}</b><span class="m">${x.d} · ${x.o}</span>${x.s?`<span class="s">${x.s}</span>`:''}</div>`;
  return x.h?`<a class="it" href="${x.h}"${ext(x.h)}>${body}<i class="ar" aria-hidden="true">→</i></a>`:`<div class="it">${body}<i></i></div>`;
 };
@@ -422,22 +450,42 @@ const item=(x,i)=>{
 const pick=k=>W.find(x=>x.t.startsWith(k));
 $('recent').innerHTML=['Acquired Taste','Future of Finance','6 Black British'].map(k=>item(pick(k))).join('');
 
-/* All work: filter + pages of 10 */
-const TAGS=['All','Speaking','Hosting','Podcast','Writing','Feature','Honour'];
-const PER=5;let tag='All',page=1;
-const flt=$('flt');
-flt.innerHTML=TAGS.map(t=>{const n=t==='All'?W.length:W.filter(x=>x.tag===t).length;return n?`<button data-t="${t}" aria-pressed="${t==='All'}">${t}<sup>${n}</sup></button>`:''}).join('');
-function render(scroll){
- const rows=W.map((x,i)=>[x,i]).filter(([x])=>tag==='All'||x.tag===tag);
- const pages=Math.max(1,Math.ceil(rows.length/PER));page=Math.min(page,pages);
- $('allist').innerHTML=rows.slice((page-1)*PER,page*PER).map(([x,i])=>item(x,i)).join('');
- $('count').textContent=`${rows.length} ${rows.length===1?'entry':'entries'}`;
- const nums=[];for(let k=1;k<=pages;k++){if(k===1||k===pages||Math.abs(k-page)<=1)nums.push(k);else if(nums[nums.length-1]!=='…')nums.push('…')}
- $('pg').innerHTML=pages>1?`<button data-p="${page-1}" ${page===1?'disabled':''} aria-label="Previous page">←</button><span class="nums">${nums.map(k=>k==='…'?'<span class="gap">…</span>':`<button data-p="${k}" ${k===page?'aria-current="true"':''} aria-label="Page ${k}">${k}</button>`).join('')}</span><button data-p="${page+1}" ${page===pages?'disabled':''} aria-label="Next page">→</button>`:'';
- if(scroll)$('all').scrollIntoView({behavior:'smooth',block:'start'});
+/* Work: tabs by discipline, swipe at the top of each, Timeline by year */
+const today=new Date();
+const TATG=W.filter(x=>x.tag==='Podcast'&&x.o.startsWith('To All the Girls'));
+const keys=a=>a.map(pick).map(x=>item(x)).join('');
+const lst=(l,a)=>`<div class="klbl">${l}</div><div class="list">${keys(a)}</div>`;
+const kv=(src,pos)=>`<video src="img/${src}.mp4" poster="img/${src}-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"${pos?` style="object-position:${pos}"`:''}></video>`;
+const knv=(id,i,n)=>n<2?'':`<span class="knv">${i>0?`<button data-r="${id}" data-d="-1" aria-label="Previous">‹</button>`:''}${i<n-1?`<button data-r="${id}" data-d="1" aria-label="Next">›</button>`:''}</span>`;
+const kcard=(x,media,eyebrow)=>(id,i,n)=>`<div class="kwc"><div class="vis${media?'':' yt'}">${media||`<button class="play" data-yt="vOhYRaGLVQ8" data-t="279" aria-label="Play ${x.t}"></button>`}${knv(id,i,n)}</div><a class="cap" href="${x.h}"${ext(x.h)}><small>${eyebrow}</small><b>${x.t}</b><span>${x.o.split(' · ')[0]}</span></a></div>`;
+let rid=0;
+const reel=cards=>{const id='kr'+(rid++);return `<div class="kreel" id="${id}">${cards.map((c,i)=>c(id,i,cards.length)).join('')}</div>`};
+const ess=pick('algorithms and lifestyle design');
+const TABS={
+ Speaking:()=>reel([kcard(pick('Built Different'),kv('w-builtdiff'),'Oct 2025 · Panellist'),kcard(pick('Build with Purpose'),'','Oct 2023 · Speaker')])+lst('All speaking',['Future of Finance','Built Different','Build with Purpose','How Women Are Leading','EmpowHER','Career Journeys','The Art of Networking']),
+ Hosting:()=>reel([kcard(pick('Acquired Taste'),kv('w-acquired'),'Nov 2026 · Salon'),kcard(pick('Culture as Capital'),kv('w-culture'),'Jun 2026 · Fireside')])+lst('All hosting',['Acquired Taste','Culture as Capital','Stake Summit, UK','Stake Summit, Canada','Dara London','Real Estate','Stake 50']),
+ Podcasts:()=>`<div class="kpc"><div class="vis">${kv('w-tatg')}</div><div class="cap"><small>Co-host · ${TATG.length} selected episodes · 2024 to 2025</small><b>To All the Girls Who Have Moved Before</b><p>Grief, love, marriage, motherhood and family, from women building lives far from home.</p></div>${eps?`<div class="eps"><div class="list">${TATG.map(x=>item(Object.assign({},x,{o:x.o.replace(/^To All the Girls Who Have Moved Before · /,'')}))).join('')}</div></div>`:''}<button class="tog" data-eps aria-expanded="${eps}">${eps?'Hide selected episodes':'Explore selected episodes'}</button></div>`+lst('Guest appearances',['Africalypso','Moving Abroad, the African','Software Engineering to Product']),
+ Writing:()=>`<a class="kess" href="${ess.h}"${ext(ess.h)}><small>Substack · ${ess.d}</small><blockquote><p>Our personalities are shaped by our experiences, our families, and our societies, but maybe they could also be shaped by ourselves. We can choose to start, be, and do anything - just not everything.</p><p>This deliberate thinking, where we reject the slow, passive restructuring of who we are, leads us to take charge of our narratives and construct the identities we want to put out into the world. Then, we can start to open our eyes, stop, ponder, and say, “wait, what do I really think about this?”</p></blockquote><b>${ess.t}</b><span>${ess.o.split(' · ').slice(1).join(' · ')}</span></a>`+lst('All writing',['algorithms and lifestyle design','the myth of balance','Get. it. out.','Is there more to life','rabbit holes and math','practice makes','you’re okay now','Twenty Eighteen']),
+ Features:()=>`<div class="list">${keys(['6 Black British','Meet the Team','A Day in the Life'])}</div>`,
+ Credentials:()=>`<div class="list">${keys(['Women in Finance Scholarship','CFA Investment Foundations','Leveraged Buyout','Women’s Career Strategies','Analyst Impact Fund'])}</div>`
+};
+let tab='Speaking',eps=false,yrs=null;
+function timeline(){const by={};W.forEach(x=>{const y=(x.d.match(/20\d\d/g)||[''])[0];(by[y]=by[y]||[]).push(x)});const ys=Object.keys(by).sort((a,b)=>b-a);if(!yrs)yrs={[ys[0]]:true};return `<div class="kacc">${ys.map(y=>`<button data-yr="${y}" aria-expanded="${!!yrs[y]}"><b>${y}</b><span>${by[y].length} ${by[y].length===1?'entry':'entries'}</span><i aria-hidden="true">${yrs[y]?'−':'+'}</i></button>${yrs[y]?`<div class="list">${by[y].map(x=>item(x)).join('')}</div>`:''}`).join('')}</div>`}
+function render(){
+ rid=0;const T=Object.keys(TABS).concat('Timeline');
+ $('count').textContent=W.filter(x=>x.tag!=='Honour'&&x.tag!=='Credential').length+' entries';
+ $('wk').innerHTML=`<div class="ktabs" id="ktabs" role="group" aria-label="Work by type">${T.map(t=>`<button data-tab="${t}" aria-pressed="${t===tab}">${t}</button>`).join('')}</div>`+(tab==='Timeline'?timeline():TABS[tab]());
+ $('wk').querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
+ const on=$('ktabs').querySelector('[aria-pressed=true]');const tb=$('ktabs');tb.scrollLeft=Math.max(0,on.offsetLeft-tb.offsetLeft-22);
 }
-flt.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tag=b.dataset.t;page=1;flt.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
-$('pg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;page=+b.dataset.p;render(true)});
+$('wk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.tab){tab=b.dataset.tab;render();return}
+ if(b.dataset.r){const r=$(b.dataset.r);r.scrollBy({left:b.dataset.d*(r.firstElementChild.getBoundingClientRect().width+10),behavior:'smooth'});return}
+ if('eps' in b.dataset){eps=!eps;render();return}
+ if(b.dataset.yr){yrs[b.dataset.yr]=!yrs[b.dataset.yr];render();return}
+ if(b.dataset.yt){const f=document.createElement('iframe');f.src=`https://www.youtube-nocookie.com/embed/${b.dataset.yt}?start=${b.dataset.t}&autoplay=1&playsinline=1&rel=0`;f.title='Build with Purpose, Black Tech Fest';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.replaceWith(f)}
+});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-goto]');if(!a)return;e.preventDefault();tab=a.dataset.goto;render();$('all').scrollIntoView({behavior:'smooth',block:'start'})});
 render();
 
 /* Partnership categories */
