@@ -185,8 +185,8 @@ h3{font:400 12px var(--type);color:var(--ox);margin:30px 0 8px;opacity:.85}
  <h2><i></i>Partnerships and speaking</h2>
  <p class="big">Work with me</p>
  <p class="lede">For brands, businesses and rooms that want taste with an intellectual point of view.</p>
- <div class="vids" id="vids"><video class="shot" src="img/toast.mp4" poster="img/toast-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/talk.mp4" poster="img/talk-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/dinner.mp4" poster="img/dinner-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/acquired.mp4" poster="img/acquired-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/whitetop.mp4" poster="img/whitetop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/room.mp4" poster="img/room-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
- <div class="vnav"><span>Swipe</span><span id="vcount">1 / 6</span></div>
+ <div class="vids" id="vids"><video class="shot" src="img/toast.mp4" poster="img/toast-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/talk.mp4" poster="img/talk-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/dinner.mp4" poster="img/dinner-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/acquired.mp4" poster="img/acquired-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/whitetop.mp4" poster="img/whitetop-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/room.mp4" poster="img/room-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/speak.mp4" poster="img/speak-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video><video class="shot" src="img/podcast.mp4" poster="img/podcast-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+ <div class="vnav"><span>Swipe</span><span id="vcount">1 / 8</span></div>
  <div class="cats" id="cats"></div>
  <a class="go" href="#enquire">Send an enquiry</a>
  <p class="kit">Media kit and rates on request.</p>
@@ -307,7 +307,7 @@ form{margin-top:10px}
  .work .col>*{grid-column:1}
  .work .col>.vids{grid-column:2;grid-row:1/span 4;margin:0}
  .work .col>.vnav{grid-column:2;grid-row:5;align-self:start}
- .work .col>.vids{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;overflow:visible}
+ .work .col>.vids{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;overflow:visible}
  .work .shot{flex:none;width:100%}
  .work .col>.vnav{display:none}
  .enq .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:72px;align-items:start}
@@ -362,7 +362,7 @@ const car=$('car');
 const kick=()=>document.querySelectorAll('video').forEach(v=>{v.muted=true;const p=v.play();if(p&&p.catch)p.catch(()=>{})});
 setTimeout(kick,0);document.addEventListener('touchstart',kick,{once:true,passive:true});
 
-const vids=$('vids');vids.addEventListener('scroll',()=>{const w=vids.firstElementChild.getBoundingClientRect().width+8;$('vcount').textContent=Math.min(6,Math.round(vids.scrollLeft/w)+1)+' / 6'},{passive:true});
+const vids=$('vids');vids.addEventListener('scroll',()=>{const w=vids.firstElementChild.getBoundingClientRect().width+8;$('vcount').textContent=Math.min(vids.children.length,Math.round(vids.scrollLeft/w)+1)+' / '+vids.children.length},{passive:true});
 
 
 
