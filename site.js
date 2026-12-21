@@ -18,6 +18,27 @@
     if (v.offsetParent && r.bottom > 0 && r.top < innerHeight) play(v);
   }), { once: true, passive: true });
 
+  /* Index: full-screen contents sheet */
+  const ix = $('.ix'), sheet = $('#sheet');
+  const setSheet = open => {
+    if (open) { sheet.hidden = false; void sheet.offsetWidth; sheet.classList.add('open'); sheet.focus({ preventScroll: true }); }
+    else { sheet.classList.remove('open'); setTimeout(() => { if (!sheet.classList.contains('open')) sheet.hidden = true; }, 260); ix.focus({ preventScroll: true }); }
+    ix.setAttribute('aria-expanded', open);
+    document.body.classList.toggle('locked', open);
+  };
+  ix.addEventListener('click', () => setSheet(true));
+  sheet.querySelector('.x').addEventListener('click', () => setSheet(false));
+  sheet.querySelectorAll('ol a').forEach(a => a.addEventListener('click', () => setSheet(false)));
+  addEventListener('keydown', e => {
+    if (sheet.hidden) return;
+    if (e.key === 'Escape') setSheet(false);
+    if (e.key === 'Tab') { // keep focus inside the sheet
+      const f = [...sheet.querySelectorAll('a,button')], first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+
   /* Status labels such as "next" come off after their date */
   $$('.st[data-until]').forEach(s => { if (s.dataset.until && new Date() > new Date(s.dataset.until)) s.remove(); });
 
