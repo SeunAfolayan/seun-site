@@ -25,6 +25,12 @@
   ml.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('click', e => { if (!ml.hidden && !e.target.closest('.mn')) setMenu(false); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !ml.hidden) { setMenu(false); mb.focus(); } });
+  // Lines turn gold over the dark sections
+  const mn = $('.mn'), darks = $$('.partner, .foot');
+  let tick = 0;
+  const tone = () => { tick = 0; const y = mb.getBoundingClientRect().top + 22; mn.classList.toggle('dark', darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= y && r.bottom >= y; })); };
+  addEventListener('scroll', () => { if (!tick) tick = requestAnimationFrame(tone); }, { passive: true });
+  tone();
 
   /* Status labels such as "next" come off after their date */
   $$('.st[data-until]').forEach(s => { if (s.dataset.until && new Date() > new Date(s.dataset.until)) s.remove(); });
