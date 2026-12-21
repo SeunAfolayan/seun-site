@@ -119,8 +119,8 @@ const cap = (x, eyebrow) => `<small>${eyebrow}</small><h4>${x.t}</h4><span>${x.o
 const card = (x, media, eyebrow, cls = '', nav = '') =>
  `<div class="wcard${cls ? ' ' + cls : ''}"><div class="vis">${media}${nav}</div>${x.h ? `<a class="cap" href="${x.h}"${ext(x.h)}>${cap(x, eyebrow)}</a>` : `<div class="cap">${cap(x, eyebrow)}</div>`}</div>`;
 // A YouTube talk that plays in place. The caption is not a link, so tapping it never leaves the page.
-const ytCard = (x, id, start, eyebrow, nav = '') =>
- `<div class="wcard"><div class="vis yt"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><button class="play" type="button" data-yt="${id}" data-t="${start}" aria-label="Play ${x.t} here"><span></span></button>${nav}</div><div class="cap">${cap(x, eyebrow)}</div></div>`;
+const ytCard = (x, id, start, poster, eyebrow, nav = '') =>
+ `<div class="wcard"><div class="vis yt"><img src="img/${poster}.jpg" alt="${x.t}, ${x.o.split(' · ')[0]}" loading="lazy"><button class="play" type="button" data-yt="${id}" data-t="${start}" aria-label="Play ${x.t} here"><span></span></button>${nav}</div><div class="cap">${cap(x, eyebrow)}</div></div>`;
 let rid = 0;
 const reel = cards => {
  const id = 'reel' + (rid++), n = cards.length;
@@ -139,7 +139,7 @@ const PANELS = [
    card(pick('Future of Finance'), vid('work-built-different'), 'Oct 2026 · Panellist')}</div><div class="lrow end">${viewAll('')}</div>`],
  ['speaking', 'Speaking', () => reel([
    nav => card(pick('Built Different'), vid('work-built-different'), 'Oct 2025 · Panellist', '', nav),
-   nav => ytCard(pick('Build with Purpose'), 'vOhYRaGLVQ8', 282, 'Oct 2023 · Speaker', nav)
+   nav => ytCard(pick('Build with Purpose'), 'vOhYRaGLVQ8', 282, 'work-build-with-purpose', 'Oct 2023 · Speaker', nav)
   ]) + sec('Selected speaking', ['Future of Finance', 'Built Different', 'Build with Purpose', 'How Women Are Leading'], 'Speaking')],
  ['hosting', 'Hosting', () => reel([
    nav => card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', '', nav),
