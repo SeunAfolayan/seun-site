@@ -94,7 +94,7 @@ h3{font:400 12px var(--type);color:var(--ox);margin:30px 0 8px;opacity:.85}
 .card video.ph{object-fit:cover;display:block}
 .card .ph{margin:auto 0;align-self:center;width:66%;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;background-size:cover;background-position:center;font-size:0}
 .card b{display:block;font:400 22px/1.15 var(--serif);margin-top:12px}
-.card span.l{display:block;font-size:13px;line-height:1.4;margin-top:4px}
+.card span.l{display:block;font-size:13px;line-height:1.4;margin-top:4px;min-height:4.2em}
 .card{position:relative;overflow:hidden}
 .c1{--cc:#29100C}.c2{--cc:#5A1D22}.c3{--cc:#53461C}.c4{--cc:#BFB065}
 /* style switch (review only) */
@@ -301,7 +301,7 @@ form{margin-top:10px}
  .cnav{display:none}
  .car{overflow:visible;margin:0;padding:0;gap:14px}
  .card{flex:1 1 0}
- .card span.l{font-size:12px;line-height:1.45}
+ .card span.l{font-size:12px;line-height:1.45;min-height:4.35em}
  .sA .card b{margin-left:14px;margin-right:12px}.sA .card span.l{margin-left:14px;margin-right:10px}
  .work .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);column-gap:64px;align-items:start;padding:0 56px}
  .work .col>*{grid-column:1}
@@ -355,7 +355,7 @@ $('fic').innerHTML=all.map(([n,h,s])=>`<a href="${h}"${ext(h)} aria-label="${n}"
 const pillars=[
  {c:'c1',img:'culture',vid:'culture',pos:'62% 50%',t:'Money & Business',l:'Who creates value, how money is made and who ultimately owns what.'},
  {c:'c2',img:'lagos',vid:'lagos',pos:'50% 40%',t:'Culture',l:'Yoruba, Lagosian, Londoner. Sri Lankan Tamil by marriage.'},
- {c:'c3',img:'ownership',vid:'ownership',pos:'62% 50%',t:'Taste',l:'Particular about good design, high standards, quality and exceptional craftsmanship.'},
+ {c:'c3',img:'ownership',vid:'ownership',pos:'62% 50%',t:'Taste',l:'Good design, high standards, quality, + exceptional craftsmanship.'},
  {c:'c4',img:'hosting',vid:'hosting',pos:'70% 50%',t:'Good Company',l:'Salons, dinners and rooms where women think out loud.'}
 ];
 const car=$('car');
