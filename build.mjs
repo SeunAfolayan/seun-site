@@ -32,6 +32,7 @@ const strip = s => s.replace(/<[^>]+>/g, '');
 const lines = [
   `# ${C.NAME}`, '',
   `> ${C.THESIS} ${C.SUB} London / Lagos.`, '',
+  C.BIO, '',
   'Speaking, hosting and brand partnerships. Enquiries: ' + C.SITE + '/#enquire or ' + C.EMAIL, '',
   '## Links', ...C.SAME_AS.map(u => `- ${u}`), '',
   '## Work, newest first',

@@ -6,6 +6,8 @@ export const NAME = 'Seun Afolayan-Imthiyaz';
 export const EMAIL = 'seunafolayan1999@gmail.com';
 export const THESIS = 'I spend an inordinate amount of time thinking about money, culture, taste, work + beautiful things.';
 export const SUB = 'Founder of Society Girl Capital. Head of Product at Bamboo.';
+// A plain factual summary for search engines and AI tools (every fact here is also on the page)
+export const BIO = 'Seun Afolayan-Imthiyaz is a London-based product leader and founder. She is Head of Product at Bamboo and founder of Society Girl Capital, was previously a Vice President at Goldman Sachs, and is studying for a Masters in Finance at London Business School. She speaks, hosts and works with brands on technology, financial markets and wealth creation, emerging markets and the economics of culture.';
 
 const ap = 'https://podcasts.apple.com/us/podcast/';
 const ext = h => h && h.startsWith('http') ? ' target="_blank" rel="noopener"' : '';
@@ -115,7 +117,7 @@ const sec = (label, keys, tag) => `<div class="lrow"><p class="lbl">${label}</p>
 const vid = (name, pos, cls) => `<video${cls ? ` class="${cls}"` : ''} src="img/${name}.mp4" poster="img/${name}-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"${pos ? ` style="object-position:${pos}"` : ''}></video>`;
 
 /* Media cards in the Work tabs */
-const cap = (x, eyebrow) => `<small>${eyebrow}</small><h4>${x.t}</h4><span>${x.o.split(' · ')[0]}</span>`;
+const cap = (x, eyebrow) => `<small>${eyebrow}</small><h3>${x.t}</h3><span>${x.o.split(' · ')[0]}</span>`;
 const card = (x, media, eyebrow, cls = '', nav = '') =>
  `<div class="wcard${cls ? ' ' + cls : ''}"><div class="vis">${media}${nav}</div>${x.h ? `<a class="cap" href="${x.h}"${ext(x.h)}>${cap(x, eyebrow)}</a>` : `<div class="cap">${cap(x, eyebrow)}</div>`}</div>`;
 // A YouTube talk that plays in place. The caption is not a link, so tapping it never leaves the page.
@@ -145,9 +147,9 @@ const PANELS = [
    nav => card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', '', nav),
    nav => card(pick('Culture as Capital'), vid('work-culture-as-capital'), 'Jun 2026 · Fireside', '', nav)
   ]) + sec('Selected hosting', ['Culture as Capital', 'Stake Summit, UK', 'Dara London', 'Real Estate'], 'Hosting')],
- ['podcasts', 'Podcasts', () => `<div class="podcard"><div class="vis">${vid('work-to-all-the-girls')}</div><div class="cap"><small>Co-host · ${TATG.length} selected episodes · 2024 to 2025</small><h4>To All the Girls Who Have Moved Before</h4><p>Grief, love, marriage, motherhood and family, from women building lives far from home.</p></div><div class="eps" id="eps" hidden><div class="list">${TATG.map(x => item(Object.assign({}, x, {o: x.o.replace(/^To All the Girls Who Have Moved Before · /, '')}), {yr: true})).join('')}</div></div><button class="tog" type="button" aria-controls="eps" aria-expanded="false">Explore selected episodes</button></div>`
+ ['podcasts', 'Podcasts', () => `<div class="podcard"><div class="vis">${vid('work-to-all-the-girls')}</div><div class="cap"><small>Co-host · ${TATG.length} selected episodes · 2024 to 2025</small><h3>To All the Girls Who Have Moved Before</h3><p>Grief, love, marriage, motherhood and family, from women building lives far from home.</p></div><div class="eps" id="eps" hidden><div class="list">${TATG.map(x => item(Object.assign({}, x, {o: x.o.replace(/^To All the Girls Who Have Moved Before · /, '')}), {yr: true})).join('')}</div></div><button class="tog" type="button" aria-controls="eps" aria-expanded="false">Explore selected episodes</button></div>`
    + sec('Guest appearances', ['Africalypso', 'Moving Abroad, the African', 'Software Engineering to Product'], 'Podcast')],
- ['writing', 'Writing', () => { const x = pick(ESSAY); return `<a class="essay" href="${x.h}"${ext(x.h)}><div class="q"><small>Substack · ${x.d}</small><blockquote>${QUOTE.map(p => `<p>${p}</p>`).join('')}</blockquote></div><div class="ft"><h4>${x.t}</h4><span>${x.o.split(' · ').slice(1).join(' · ')}</span></div></a>`
+ ['writing', 'Writing', () => { const x = pick(ESSAY); return `<a class="essay" href="${x.h}"${ext(x.h)}><div class="q"><small>Substack · ${x.d}</small><blockquote>${QUOTE.map(p => `<p>${p}</p>`).join('')}</blockquote></div><div class="ft"><h3>${x.t}</h3><span>${x.o.split(' · ').slice(1).join(' · ')}</span></div></a>`
    + sec('Selected writing', ['algorithms and lifestyle design', 'the myth of balance', 'Get. it. out.', 'Is there more to life', 'rabbit holes and math', 'practice makes'], 'Writing'); }],
  ['press', 'Press', () => sec('Selected press', ['6 Black British', 'A Day in the Life'], 'Press')]
 ];
@@ -183,9 +185,10 @@ export const jsonld = () => JSON.stringify({
  '@context': 'https://schema.org',
  '@graph': [
   {'@type': 'WebSite', '@id': SITE + '/#site', url: SITE + '/', name: NAME, inLanguage: 'en-GB', about: {'@id': SITE + '/#person'}},
-  {'@type': 'Person', '@id': SITE + '/#person', name: NAME, alternateName: ['Shay', 'Seun Afolayan'], url: SITE + '/', image: SITE + '/img/seun-afolayan-imthiyaz.jpg', email: 'mailto:' + EMAIL,
-   description: THESIS + ' ' + SUB, jobTitle: 'Head of Product',
+  {'@type': 'Person', '@id': SITE + '/#person', name: NAME, alternateName: ['Shay', 'Shay Afolayan', 'Seun Afolayan'], url: SITE + '/', image: SITE + '/img/seun-afolayan-imthiyaz.jpg', email: 'mailto:' + EMAIL,
+   description: BIO, disambiguatingDescription: THESIS, jobTitle: ['Head of Product', 'Founder'],
    worksFor: {'@type': 'Organization', name: 'Bamboo', url: 'https://investbamboo.com'},
+   affiliation: [{'@type': 'Organization', name: 'Society Girl Capital', url: 'https://www.societygirlcapital.com/'}, {'@type': 'CollegeOrUniversity', name: 'London Business School', url: 'https://www.london.edu'}],
    homeLocation: [{'@type': 'Place', name: 'London'}, {'@type': 'Place', name: 'Lagos'}],
    knowsAbout: KNOWS_ABOUT,
    hasCredential: W.filter(x => x.tag === 'Credential').map(x => ({'@type': 'EducationalOccupationalCredential', name: x.t, recognizedBy: {'@type': 'Organization', name: x.o.split(' · ')[0]}})),
