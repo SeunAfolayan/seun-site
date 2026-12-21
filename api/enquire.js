@@ -46,7 +46,7 @@ module.exports = async (req, res) => {
     '',
     msg || '(no message)',
     '',
-    'Sent from seunafolayan.vercel.app'
+    'Sent from seunafolayan.com'
   ].join('\n');
 
   try {

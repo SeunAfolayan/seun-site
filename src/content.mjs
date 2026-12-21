@@ -1,7 +1,7 @@
 // Content and markup for the site. Edit here, then run: node build.mjs
 // Everything renders to static HTML so search engines and AI tools can read it without running JavaScript.
 
-export const SITE = 'https://seunafolayan.vercel.app';
+export const SITE = 'https://seunafolayan.com';
 export const NAME = 'Seun Afolayan-Imthiyaz';
 export const EMAIL = 'seunafolayan1999@gmail.com';
 export const THESIS = 'I spend an inordinate amount of time thinking about money, culture, taste, work + beautiful things.';

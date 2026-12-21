@@ -1,6 +1,6 @@
 # Seun Afolayan-Imthiyaz
 
-Personal site: https://seunafolayan.vercel.app. Static HTML on Vercel, plus one serverless function for the enquiry form.
+Personal site: https://seunafolayan.com. Static HTML on Vercel, plus one serverless function for the enquiry form.
 
 ## How it fits together
 

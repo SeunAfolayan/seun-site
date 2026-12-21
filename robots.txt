@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://seunafolayan.vercel.app/sitemap.xml
+Sitemap: https://seunafolayan.com/sitemap.xml
