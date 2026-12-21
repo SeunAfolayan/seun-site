@@ -82,7 +82,7 @@ export const W = [
  {d:'2023–24',tag:'Hosting',t:'Dara London',o:'Co-founder · Meaningful connections for Black women through community, stories and enjoyment',h:'https://www.instagram.com/reel/CtXRzI9RDqn/'},
  {d:'Jan 2024',tag:'Speaking',t:'The Art of Networking',o:'ECX 4.0, University of Lagos · Speaker',h:'https://x.com/engcareerexpo/status/1748002964071927962'},
  {d:'Dec 2023',tag:'Writing',t:'Get. it. out.',o:'Substack · On taking in other people’s ideas, and putting your own back out',h:'https://shayaf.substack.com/p/get-it-out'},
- {d:'Oct 2023',tag:'Speaking',t:'Build with Purpose',o:'Black Tech Fest, main stage · Speaker',h:'https://youtu.be/vOhYRaGLVQ8?t=279'},
+ {d:'Oct 2023',tag:'Speaking',t:'Build with Purpose',o:'Black Tech Fest, main stage · Speaker',h:'https://youtu.be/vOhYRaGLVQ8?t=282'},
  {d:'Apr–Sep 2023',tag:'Honour',t:'Women’s Career Strategies Initiative',o:'Goldman Sachs · Selected for a merit-based leadership programme'},
  {d:'Aug 2023',tag:'Honour',t:'GET /Speaking',o:'Women in APIs x Google · Selected for a public speaking programme'},
  {d:'Mar 2023',tag:'Podcast',t:'Software Engineering to Product at Goldman Sachs, Ep. 1',o:'Blaq Byte · Career Switcher Series',h:'https://www.buzzsprout.com/2115341/episodes/12425380-career-switcher-series-episode-1-switching-from-software-engineering-to-product-management-at-goldman-sachs-ft-seun-afolayan'},
@@ -139,7 +139,7 @@ const PANELS = [
    card(pick('Future of Finance'), vid('work-built-different'), 'Oct 2026 · Panellist')}</div><div class="lrow end">${viewAll('')}</div>`],
  ['speaking', 'Speaking', () => reel([
    nav => card(pick('Built Different'), vid('work-built-different'), 'Oct 2025 · Panellist', '', nav),
-   nav => ytCard(pick('Build with Purpose'), 'vOhYRaGLVQ8', 279, 'Oct 2023 · Speaker', nav)
+   nav => ytCard(pick('Build with Purpose'), 'vOhYRaGLVQ8', 282, 'Oct 2023 · Speaker', nav)
   ]) + sec('Selected speaking', ['Future of Finance', 'Built Different', 'Build with Purpose', 'How Women Are Leading'], 'Speaking')],
  ['hosting', 'Hosting', () => reel([
    nav => card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', '', nav),
