@@ -1,0 +1,9 @@
+{
+  "name": "seun-site",
+  "private": true,
+  "description": "Seun Afolayan-Imthiyaz personal site. Static HTML plus one function for the enquiry form.",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "nodemailer": "^10.6.8"
+  }
+}

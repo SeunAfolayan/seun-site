@@ -240,6 +240,9 @@ form{margin-top:10px}
 @media (pointer:fine){.fld input,.fld select,.fld textarea{font-size:14px}}
 .fld input:focus,.fld select:focus,.fld textarea:focus{outline:0;border-bottom-color:var(--ox)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.send:disabled{opacity:.6;cursor:default}
+.thanks{font:400 clamp(24px,6.6vw,30px)/1.2 var(--serif);color:var(--ox);margin:26px 0 0}
 .send{margin-top:26px;width:100%;min-height:50px;border:0;border-radius:13px;background:var(--ox);color:var(--parcel);font-size:14px;cursor:pointer}
 .status{min-height:20px;margin:12px 0 0;font-size:12.5px;color:var(--ox)}
 .direct{margin:4px 0 0;font-size:12.5px}
@@ -261,6 +264,7 @@ form{margin-top:10px}
    <select id="f-type" name="type"><option>Brand partnership</option><option>Speaking</option><option>Hosting</option><option>Podcast or press</option><option>Media kit request</option></select>
   </label>
   <label class="fld"><span>Message</span><textarea id="f-msg" name="msg" placeholder="What you have in mind, the date, and what you want people to leave with."></textarea></label>
+  <label class="hp" aria-hidden="true">Website<input id="f-web" name="website" tabindex="-1" autocomplete="off"></label>
   <button class="send" type="submit">Send enquiry</button>
   <p class="status" id="status" aria-live="polite"></p>
  </form>
@@ -444,14 +448,21 @@ $('cats').innerHTML=[
 ].map(([b,s])=>`<div><b>${b}</b>${s}</div>`).join('');
 
 /* Enquiry: opens an email with the details filled in */
-$('enq').addEventListener('submit',e=>{
+$('enq').addEventListener('submit',async e=>{
  e.preventDefault();
- const v=id=>$(id).value.trim(),st=$('status');
+ const v=id=>$(id).value.trim(),st=$('status'),btn=$('enq').querySelector('.send');
  if(!v('f-name')||!/^\S+@\S+\.\S+$/.test(v('f-email'))){st.textContent='Please add your name and a valid email.';return}
  const subject=`${v('f-type')} enquiry${v('f-org')?': '+v('f-org'):''}`;
  const body=[`Name: ${v('f-name')}`,`Email: ${v('f-email')}`,`Organisation: ${v('f-org')||'-'}`,`Date: ${v('f-date')||'-'}`,'',v('f-msg')].join('\n');
- st.textContent='Opening your email app with this filled in. If nothing opens, write to '+E+'.';
- try{window.location.href=`mailto:${E}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}catch(err){}
+ const viaMail=()=>{st.textContent='Opening your email app with this filled in. If nothing opens, write to '+E+'.';try{window.location.href=`mailto:${E}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`}catch(err){}};
+ btn.disabled=true;st.textContent='Sending…';
+ try{
+  const r=await fetch('/api/enquire',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:v('f-name'),email:v('f-email'),org:v('f-org'),date:v('f-date'),type:v('f-type'),msg:v('f-msg'),website:v('f-web')})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){$('enq').innerHTML='<p class="thanks">Thank you, I’ll be in touch.</p>';return}
+  if(r.status===400){st.textContent='Please add your name and a valid email.';btn.disabled=false;return}
+  btn.disabled=false;viaMail();
+ }catch(err){btn.disabled=false;viaMail()}
 });
 }
 </script>
