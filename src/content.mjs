@@ -38,10 +38,10 @@ const PILLARS = [
 /* Partnerships: what she offers */
 const CATS = [
  ['Brand partnerships', 'Strategic brand associations, creative campaigns and long-term ambassadorships.'],
- ['Speaking', 'Keynotes and panels on technology, financial markets and wealth creation, and the economics of culture.'],
+ ['Speaking', 'Keynotes and panels on technology, financial markets and wealth creation, emerging markets and the economics of culture.'],
  ['Hosting', 'Panel moderation, fireside conversations, private dinners and curated brand experiences.']
 ];
-export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial markets', 'Wealth creation', 'The economics of culture', 'Alternative investing'];
+export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial markets', 'Wealth creation', 'Emerging markets', 'The economics of culture', 'Alternative investing'];
 
 /* Partnerships clips, in order */
 const PARTNER_CLIPS = [
@@ -54,10 +54,10 @@ const PARTNER_CLIPS = [
 /* Everything, newest first. d = date, tag = type, t = title, o = who/where/what, h = link, st = status label (shown until `until`) */
 export const W = [
 
- {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',until:'2027-01-31T23:59:59',h:'https://stakesummit.co'},
+ {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',until:'2027-01-17T23:59:59',h:'https://stakesummit.co'},
  {d:'Dec 2026',tag:'Hosting',t:'Stake 50',o:'Strategy · An annual list of 50 Africans in the global diaspora',h:'https://stakesummit.co/stake-50'},
  {d:'Dec 2026',tag:'Podcast',t:'Africalypso: Stake Summit, Ep. 112',o:'With Fike and Somto, on ambition, ownership and what it takes to build from the diaspora',h:'https://shows.acast.com/the-africalypso-podcast/episodes/episode-112-stake-summit-ft-fike-seun-somto-many-disclaimers'},
- {d:'Nov 2026',tag:'Hosting',t:'Acquired Taste: A Salon of Candle-Making and Unconventional Investments',o:'Society Girl Capital with Aurelia Privé',h:'https://www.aureliaprive.com/acquiredtaste/rsvp'},
+ {d:'Nov 2026',tag:'Hosting',t:'Acquired Taste: A Conversation on Unconventional Investments',o:'Society Girl Capital with Aurelia Privé',h:'https://www.aureliaprive.com/acquiredtaste/rsvp'},
  {d:'Oct 2026',tag:'Speaking',t:'Future of Finance: What Happens When Everyone Has Access?',o:'Black Tech Fest, London · Panellist',h:'https://www.joinbtf.com/sessions/future-of-finance'},
  {d:'Oct 2026',tag:'Credential',t:'Leveraged Buyout (LBO) Modeling',o:'Wall Street Prep · Certification'},
  {d:'Sep 2026',tag:'Honour',t:'Lead Student Ambassador',o:'London Business School · Masters in Finance'},
