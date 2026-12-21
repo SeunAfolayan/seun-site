@@ -28,13 +28,6 @@
     if (b) car.scrollBy({ left: b.dataset.dir * car.clientWidth * 0.72, behavior: smooth });
   });
 
-  /* Partnerships clip counter */
-  const vids = $('#vids');
-  vids.addEventListener('scroll', () => {
-    const w = vids.firstElementChild.getBoundingClientRect().width + 8;
-    $('#vcount').textContent = Math.min(vids.children.length, Math.round(vids.scrollLeft / w) + 1) + ' / ' + vids.children.length;
-  }, { passive: true });
-
   /* Work tabs */
   const tabs = $$('[role=tab]');
   const bar = $('.tabs');
@@ -65,7 +58,8 @@
   fade();
 
   /* Full timeline, optionally filtered to one type */
-  const tl = $('#timeline'), tlf = $('.tlf');
+  const tl = $('#timeline'), clear = $('[data-clear]');
+  const NAMES = { Speaking: 'All speaking', Hosting: 'All hosting', Podcast: 'All podcasts', Writing: 'All writing', Press: 'All press' };
   const years = $$('.yr');
   const filter = tag => {
     years.forEach(y => {
@@ -76,8 +70,8 @@
       s.textContent = (tag ? n : s.dataset.n) + ' ' + ((tag ? n : +s.dataset.n) === 1 ? 'entry' : 'entries');
     });
     years.forEach((y, i) => { y.open = tag ? true : i === 0; });
-    tlf.hidden = !tag;
-    if (tag) $('#tlf-label').textContent = 'Showing ' + tag.toLowerCase() + ' only';
+    clear.hidden = !tag;
+    $('#tl-label').textContent = tag ? NAMES[tag] + ', by year' : 'Everything, by year';
   };
 
   $('#work').addEventListener('click', e => {
@@ -100,12 +94,15 @@
       eps.hidden = !open;
       b.setAttribute('aria-expanded', open);
       b.textContent = open ? 'Hide selected episodes' : 'Explore selected episodes';
-    } else if (b.dataset.filter) { // "View all speaking" and similar
+    } else if ('filter' in b.dataset) { // "View all" and "Full timeline"
       filter(b.dataset.filter);
-      tl.open = true;
+      tl.hidden = false;
       tl.scrollIntoView({ behavior: smooth, block: 'start' });
     } else if ('clear' in b.dataset) {
       filter('');
+    } else if ('close' in b.dataset) {
+      tl.hidden = true;
+      $('.tabs').scrollIntoView({ behavior: smooth, block: 'center' });
     }
   });
 

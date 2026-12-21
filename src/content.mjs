@@ -44,7 +44,12 @@ const CATS = [
 export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial markets', 'Wealth creation', 'Emerging markets', 'The economics of culture', 'Alternative investing'];
 
 /* Partnerships clips, in order */
-const PARTNER_CLIPS = ['partner-culture-as-capital', 'partner-to-all-the-girls-1', 'partner-dinner', 'partner-acquired-taste', 'partner-to-all-the-girls-2', 'partner-panel-moderation', 'partner-lets-have-drinks', 'partner-panel-room'];
+const PARTNER_CLIPS = [
+ ['partner-real-estate-moderating', 'Real Estate, Real Returns?', 'Moderating'],
+ ['partner-culture-as-capital-room', 'Culture as Capital', 'The room'],
+ ['partner-to-all-the-girls', 'To All the Girls Who Have Moved Before', 'In conversation'],
+ ['partner-dinner', 'Around the table', '']
+];
 
 /* Everything, newest first. d = date, tag = type, t = title, o = who/where/what, h = link, st = status label (shown until `until`) */
 export const W = [
@@ -104,8 +109,8 @@ export const item = (x, o = {}) => {
   : `<div class="it" data-tag="${x.tag}">${body}<i></i></div>`;
 };
 const list = (keys, o) => `<div class="list">${keys.map(pick).map(x => item(x, o)).join('')}</div>`;
-const sec = (label, keys) => `<p class="lbl">${label}</p>` + list(keys, {yr: true});
-const viewAll = (tag, label) => `<button class="all" type="button" data-filter="${tag}">View all ${label} →</button>`;
+const viewAll = tag => `<button class="all" type="button" data-filter="${tag}">${tag ? 'View all' : 'Full timeline'} →</button>`;
+const sec = (label, keys, tag) => `<div class="lrow"><p class="lbl">${label}</p>${tag ? viewAll(tag) : ''}</div>` + list(keys, {yr: true});
 
 const vid = (name, pos, cls) => `<video${cls ? ` class="${cls}"` : ''} src="img/${name}.mp4" poster="img/${name}-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"${pos ? ` style="object-position:${pos}"` : ''}></video>`;
 
@@ -131,20 +136,20 @@ const PANELS = [
  ['selected', 'Selected', () => `<div class="sel">${
    card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', 'big')}${
    card(pick('6 Black British'), `<img src="img/press-pocit-black-british-women-product-leaders.jpg" alt="People of Color in Tech feature: 6 Black British Women Product Leaders You Should Know" loading="lazy">`, 'Sep 2025 · Press')}${
-   card(pick('Future of Finance'), vid('work-built-different'), 'Oct 2026 · Panellist')}</div>`],
+   card(pick('Future of Finance'), vid('work-built-different'), 'Oct 2026 · Panellist')}</div><div class="lrow end">${viewAll('')}</div>`],
  ['speaking', 'Speaking', () => reel([
    nav => card(pick('Built Different'), vid('work-built-different'), 'Oct 2025 · Panellist', '', nav),
    nav => ytCard(pick('Build with Purpose'), 'vOhYRaGLVQ8', 279, 'Oct 2023 · Speaker', nav)
-  ]) + sec('Selected speaking', ['Future of Finance', 'Built Different', 'Build with Purpose', 'How Women Are Leading']) + viewAll('Speaking', 'speaking')],
+  ]) + sec('Selected speaking', ['Future of Finance', 'Built Different', 'Build with Purpose', 'How Women Are Leading'], 'Speaking')],
  ['hosting', 'Hosting', () => reel([
    nav => card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', '', nav),
    nav => card(pick('Culture as Capital'), vid('work-culture-as-capital'), 'Jun 2026 · Fireside', '', nav)
-  ]) + sec('Selected hosting', ['Culture as Capital', 'Stake Summit, UK', 'Dara London', 'Real Estate']) + viewAll('Hosting', 'hosting')],
+  ]) + sec('Selected hosting', ['Culture as Capital', 'Stake Summit, UK', 'Dara London', 'Real Estate'], 'Hosting')],
  ['podcasts', 'Podcasts', () => `<div class="podcard"><div class="vis">${vid('work-to-all-the-girls')}</div><div class="cap"><small>Co-host · ${TATG.length} selected episodes · 2024 to 2025</small><h4>To All the Girls Who Have Moved Before</h4><p>Grief, love, marriage, motherhood and family, from women building lives far from home.</p></div><div class="eps" id="eps" hidden><div class="list">${TATG.map(x => item(Object.assign({}, x, {o: x.o.replace(/^To All the Girls Who Have Moved Before · /, '')}), {yr: true})).join('')}</div></div><button class="tog" type="button" aria-controls="eps" aria-expanded="false">Explore selected episodes</button></div>`
-   + sec('Guest appearances', ['Africalypso', 'Moving Abroad, the African', 'Software Engineering to Product'])],
+   + sec('Guest appearances', ['Africalypso', 'Moving Abroad, the African', 'Software Engineering to Product'], 'Podcast')],
  ['writing', 'Writing', () => { const x = pick(ESSAY); return `<a class="essay" href="${x.h}"${ext(x.h)}><div class="q"><small>Substack · ${x.d}</small><blockquote>${QUOTE.map(p => `<p>${p}</p>`).join('')}</blockquote></div><div class="ft"><h4>${x.t}</h4><span>${x.o.split(' · ').slice(1).join(' · ')}</span></div></a>`
-   + sec('Selected writing', ['algorithms and lifestyle design', 'the myth of balance', 'Get. it. out.', 'Is there more to life', 'rabbit holes and math', 'practice makes']) + viewAll('Writing', 'writing'); }],
- ['press', 'Press', () => list(['6 Black British', 'A Day in the Life'], {yr: true})]
+   + sec('Selected writing', ['algorithms and lifestyle design', 'the myth of balance', 'Get. it. out.', 'Is there more to life', 'rabbit holes and math', 'practice makes'], 'Writing'); }],
+ ['press', 'Press', () => sec('Selected press', ['6 Black British', 'A Day in the Life'], 'Press')]
 ];
 
 /* Full timeline: every entry by year, folded */
@@ -153,9 +158,9 @@ const timeline = () => {
  W.forEach(x => (by[year(x)] = by[year(x)] || []).push(x));
  const ys = Object.keys(by).sort((a, b) => b - a);
  const n = k => `${k} ${k === 1 ? 'entry' : 'entries'}`;
- return `<details class="tl" id="timeline"><summary><span class="o">Full timeline</span><span class="c">Hide timeline</span></summary><p class="tlf" hidden><span id="tlf-label"></span> <button type="button" data-clear>Show everything</button></p>${
+ return `<div class="tl" id="timeline" hidden><div class="lrow"><p class="lbl" id="tl-label">Everything, by year</p><span class="tla"><button class="all" type="button" data-clear hidden>Show everything</button><button class="all" type="button" data-close>Close</button></span></div>${
   ys.map((y, i) => `<details class="yr"${i === 0 ? ' open' : ''}><summary><b>${y}</b><span data-n="${by[y].length}">${n(by[y].length)}</span><i aria-hidden="true"></i></summary><div class="list">${by[y].map(x => item(x)).join('')}</div></details>`).join('')
- }</details>`;
+ }</div>`;
 };
 
 export const work = () => {
@@ -167,8 +172,7 @@ export const work = () => {
 
 export const world = () => PILLARS.map((p, i) => `<article class="card ${p.c}"><span class="tg" aria-hidden="true">0${i + 1}</span>${vid(p.vid, p.pos, 'ph')}<h3>${p.t}</h3><p class="l">${p.l}</p></article>`).join('');
 export const cats = () => CATS.map(([b, s]) => `<div><h3>${b}</h3><p>${s}</p></div>`).join('');
-export const partnerClips = () => PARTNER_CLIPS.map(n => vid(n, '', 'shot')).join('');
-export const partnerCount = PARTNER_CLIPS.length;
+export const partnerClips = () => PARTNER_CLIPS.map(([n, a, b]) => `<figure class="shot">${vid(n)}<figcaption>${a}${b ? `<span>${b}</span>` : ''}</figcaption></figure>`).join('');
 
 /* About: credentials, folded */
 const CREDS = ['Women in Finance Scholarship', 'CFA Investment Foundations', 'Leveraged Buyout', 'Women’s Career Strategies', 'Analyst Impact Fund'];

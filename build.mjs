@@ -16,7 +16,6 @@ const parts = {
   WORLD: C.world(),
   WORK: C.work(),
   PARTNER_CLIPS: C.partnerClips(),
-  PARTNER_COUNT: String(C.partnerCount),
   CATS: C.cats(),
   CREDENTIALS: C.credentials()
 };
