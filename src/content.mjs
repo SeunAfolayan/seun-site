@@ -127,10 +127,12 @@ const TATG = W.filter(x => x.tag === 'Podcast' && x.o.startsWith('To All the Gir
 const ESSAY = 'algorithms and lifestyle design';
 const QUOTE = ['Our personalities are shaped by our experiences, our families, and our societies, but maybe they could also be shaped by ourselves. We can choose to start, be, and do anything - just not everything.', 'This deliberate thinking, where we reject the slow, passive restructuring of who we are, leads us to take charge of our narratives and construct the identities we want to put out into the world. Then, we can start to open our eyes, stop, ponder, and say, “wait, what do I really think about this?”'];
 
+const POCIT_IMG = `<img src="img/press-pocit-black-british-women-product-leaders.jpg" alt="People of Color in Tech feature: 6 Black British Women Product Leaders You Should Know" loading="lazy">`;
+
 const PANELS = [
  ['selected', 'Selected', () => `<div class="sel">${
    card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', 'big')}${
-   card(pick('6 Black British'), `<img src="img/press-pocit-black-british-women-product-leaders.jpg" alt="People of Color in Tech feature: 6 Black British Women Product Leaders You Should Know" loading="lazy">`, 'Sep 2025 · Press')}${
+   card(pick('6 Black British'), POCIT_IMG, 'Sep 2025 · Press')}${
    card(pick('Future of Finance'), vid('work-built-different'), 'Oct 2026 · Panellist')}</div><div class="lrow end">${viewAll('')}</div>`],
  ['speaking', 'Speaking', () => reel([
    nav => card(pick('Built Different'), vid('work-built-different'), 'Oct 2025 · Panellist', '', nav),
@@ -145,7 +147,7 @@ const PANELS = [
    + sec('Guest appearances', ['Africalypso', 'Moving Abroad, the African', 'Software Engineering to Product'], 'Podcast')],
  ['writing', 'Writing', () => { const x = pick(ESSAY); return `<a class="essay" href="${x.h}"${ext(x.h)}><div class="q"><small>Substack · ${x.d}</small><blockquote>${QUOTE.map(p => `<p>${p}</p>`).join('')}</blockquote></div><div class="ft"><h3>${x.t}</h3><span>${x.o.split(' · ').slice(1).join(' · ')}</span></div></a>`
    + sec('Selected writing', ['algorithms and lifestyle design', 'the myth of balance', 'Get. it. out.', 'Is there more to life', 'rabbit holes and math', 'practice makes'], 'Writing'); }],
- ['press', 'Press', () => sec('Selected press', ['6 Black British', 'A Day in the Life'], 'Press')]
+ ['press', 'Press', () => card(pick('6 Black British'), POCIT_IMG, 'Sep 2025 · Feature') + sec('Selected press', ['6 Black British', 'A Day in the Life'], 'Press')]
 ];
 
 /* Full timeline: every entry by year, folded */
