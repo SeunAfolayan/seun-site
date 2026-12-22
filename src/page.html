@@ -199,7 +199,7 @@ h2 i{width:8px;height:8px;border-radius:2px;flex:none}
  {{WORK}}
 </div></section>
 
-<!-- ===== PARTNERSHIPS: what she offers, with clips (black fig, double gold frame) ===== -->
+<!-- ===== PARTNERSHIPS: what she offers (black fig, double gold frame) ===== -->
 <style>
 .partner{position:relative;background:var(--fig);color:var(--parcel);padding:52px 0 54px}
 .partner::before,.partner::after{content:"";position:absolute;pointer-events:none;border-radius:4px}
@@ -210,12 +210,6 @@ h2 i{width:8px;height:8px;border-radius:2px;flex:none}
 .partner h2 i{background:var(--gold)}
 .partner .big{font:400 clamp(28px,8vw,36px)/1.1 var(--serif);margin:0;color:var(--parcel)}
 .partner .lede{margin:12px 0 0;font-size:14px;line-height:1.65}
-.vids{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:18px 0 4px;scrollbar-width:none}
-.vids::-webkit-scrollbar{display:none}
-.shot{position:relative;margin:0;flex:0 0 58%;scroll-snap-align:start;aspect-ratio:2/3;border-radius:10px;overflow:hidden;background:rgba(0,0,0,.2)}
-.shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shot figcaption{position:absolute;left:0;right:0;bottom:0;min-height:24%;padding:9px 11px 10px;background:rgba(41,16,12,.55);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);font:400 14px/1.2 var(--serif);color:var(--parcel);display:flex;flex-direction:column;justify-content:flex-start}
-.shot figcaption span{display:block;margin-top:2px;font:11px/1.3 var(--type);color:var(--gold)}
 .cats{border-top:1px solid rgba(229,227,218,.22);margin-top:22px}
 .cats div{padding:14px 0 15px;border-bottom:1px solid rgba(229,227,218,.16);font-size:13.5px;line-height:1.55}
 .cats h3{margin:0 0 4px;font:400 21px/1.2 var(--serif);color:var(--gold)}
@@ -227,7 +221,6 @@ h2 i{width:8px;height:8px;border-radius:2px;flex:none}
  <h2><i></i>Partnerships</h2>
  <p class="big">Work with me</p>
  <p class="lede">For brands, businesses and rooms that want taste with an intellectual point of view.</p>
- <div class="vids" id="vids">{{PARTNER_CLIPS}}</div>
  <div class="cats">{{CATS}}</div>
  <a class="go" href="#enquire">Send an enquiry</a>
  <p class="kit">Media kit and rates on request.</p>
@@ -337,10 +330,9 @@ form{margin-top:10px}
  .sel .big .cap{flex:none}
  .podcard{display:grid;grid-template-columns:1fr 1fr}
  .podcard .vis{grid-row:1/span 3;aspect-ratio:auto;min-height:100%}
- .partner .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:repeat(6,auto) 1fr;column-gap:64px;align-items:start;padding:0 56px}
+ .partner .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);grid-template-rows:repeat(4,auto) 1fr;column-gap:64px;align-items:start;padding:0 56px}
  .partner .col>*{grid-column:1}
- .partner .col>.vids{grid-column:2;grid-row:1/span 7;margin:0;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;overflow:visible}
- .shot{flex:none;width:100%}
+ .partner .col>.cats{grid-column:2;grid-row:1/span 5;margin-top:0}
  .enq .col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);column-gap:72px;align-items:start}
  .enq .col>*{grid-column:1}
  .enq .col>form{grid-column:2;grid-row:1/span 4;margin-top:0}

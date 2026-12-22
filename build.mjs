@@ -15,7 +15,6 @@ const parts = {
   FOOT_ICONS: C.footIcons(),
   WORLD: C.world(),
   WORK: C.work(),
-  PARTNER_CLIPS: C.partnerClips(),
   CATS: C.cats(),
   CREDENTIALS: C.credentials()
 };

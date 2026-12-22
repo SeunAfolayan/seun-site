@@ -45,13 +45,6 @@ const CATS = [
 ];
 export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial markets', 'Wealth creation', 'Emerging markets', 'The economics of culture', 'Alternative investing'];
 
-/* Partnerships clips, in order */
-const PARTNER_CLIPS = [
- ['partner-real-estate-moderating', 'Real Estate, Real Returns?', 'Moderating'],
- ['partner-culture-as-capital-room', 'Culture as Capital', 'The room'],
- ['partner-to-all-the-girls', 'TATG Podcast', 'In conversation'],
- ['partner-dinner', 'The atmosphere', 'Candlelit dinner']
-];
 
 /* Everything, newest first. d = date, tag = type, t = title, o = who/where/what, h = link, st = status label (shown until `until`) */
 export const W = [
@@ -145,7 +138,8 @@ const PANELS = [
   ]) + sec('Selected speaking', ['Future of Finance', 'Built Different', 'Build with Purpose', 'How Women Are Leading'], 'Speaking')],
  ['hosting', 'Hosting', () => reel([
    nav => card(pick('Acquired Taste'), vid('work-acquired-taste'), 'Nov 2026 · Salon', '', nav),
-   nav => card(pick('Culture as Capital'), vid('work-culture-as-capital'), 'Jun 2026 · Fireside', '', nav)
+   nav => card(pick('Culture as Capital'), vid('work-culture-as-capital'), 'Jun 2026 · Fireside', '', nav),
+   nav => card(pick('Real Estate'), vid('work-real-estate-moderating'), 'Jul 2026 · Moderator', '', nav)
   ]) + sec('Selected hosting', ['Culture as Capital', 'Stake Summit, UK', 'Dara London', 'Real Estate'], 'Hosting')],
  ['podcasts', 'Podcasts', () => `<div class="podcard"><div class="vis">${vid('work-to-all-the-girls')}</div><div class="cap"><small>Co-host · ${TATG.length} selected episodes · 2024 to 2025</small><h3>To All the Girls Who Have Moved Before</h3><p>Grief, love, marriage, motherhood and family, from women building lives far from home.</p></div><div class="eps" id="eps" hidden><div class="list">${TATG.map(x => item(Object.assign({}, x, {o: x.o.replace(/^To All the Girls Who Have Moved Before · /, '')}), {yr: true})).join('')}</div></div><button class="tog" type="button" aria-controls="eps" aria-expanded="false">Explore selected episodes</button></div>`
    + sec('Guest appearances', ['Africalypso', 'Moving Abroad, the African', 'Software Engineering to Product'], 'Podcast')],
@@ -174,7 +168,6 @@ export const work = () => {
 
 export const world = () => PILLARS.map((p, i) => `<article class="card ${p.c}"><span class="tg" aria-hidden="true">0${i + 1}</span>${vid(p.vid, p.pos, 'ph')}<h3>${p.t}</h3><p class="l">${p.l}</p></article>`).join('');
 export const cats = () => CATS.map(([b, s]) => `<div><h3>${b}</h3><p>${s}</p></div>`).join('');
-export const partnerClips = () => PARTNER_CLIPS.map(([n, a, b]) => `<figure class="shot">${vid(n)}<figcaption>${a}${b ? `<span>${b}</span>` : ''}</figcaption></figure>`).join('');
 
 /* About: credentials, folded */
 const CREDS = ['Women in Finance Scholarship', 'CFA Investment Foundations', 'Leveraged Buyout', 'Women’s Career Strategies', 'Analyst Impact Fund'];
