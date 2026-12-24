@@ -49,14 +49,14 @@ export const KNOWS_ABOUT = ['Technology', 'Product management', 'Financial marke
 /* Everything, newest first. d = date, tag = type, t = title, o = who/where/what, h = link, st = status label (shown until `until`) */
 export const W = [
 
- {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',until:'2027-01-17T23:59:59',h:'https://stakesummit.co'},
- {d:'Dec 2026',tag:'Hosting',t:'Stake 50',o:'Strategy · An annual list of 50 Africans in the global diaspora',h:'https://stakesummit.co/stake-50'},
+ {d:'Jan 2027',tag:'Hosting',t:'Stake Summit, Canada',o:'Head of Strategy · Toronto · Ambition, wealth and ownership for Africans in the diaspora',st:'next',until:'2027-01-17T23:59:59',h:'https://stakesummit.co'},
+ {d:'Dec 2026',tag:'Hosting',t:'Stake 50',o:'Head of Strategy · An annual list of 50 Africans in the global diaspora',h:'https://stakesummit.co/stake-50'},
  {d:'Dec 2026',tag:'Podcast',t:'Africalypso: Stake Summit, Ep. 112',o:'With Fike and Somto, on ambition, ownership and what it takes to build from the diaspora',h:'https://shows.acast.com/the-africalypso-podcast/episodes/episode-112-stake-summit-ft-fike-seun-somto-many-disclaimers'},
  {d:'Nov 2026',tag:'Hosting',t:'Acquired Taste: A Conversation on Unconventional Investments',o:'Society Girl Capital with Aurelia Privé',h:'https://www.aureliaprive.com/acquiredtaste/rsvp'},
  {d:'Oct 2026',tag:'Speaking',t:'Future of Finance: What Happens When Everyone Has Access?',o:'Black Tech Fest, London · Panellist',h:'https://www.joinbtf.com/sessions/future-of-finance'},
  {d:'Oct 2026',tag:'Credential',t:'Leveraged Buyout (LBO) Modeling',o:'Wall Street Prep · Certification'},
  {d:'Sep 2026',tag:'Honour',t:'Lead Student Ambassador',o:'London Business School · Masters in Finance'},
- {d:'Aug 2026',tag:'Hosting',t:'Stake Summit, UK',o:'Strategy, co-host · London · A day on ambition, wealth and ownership for Africans in the UK',h:'https://luma.com/a5kscpbi'},
+ {d:'Aug 2026',tag:'Hosting',t:'Stake Summit, UK',o:'Head of Strategy, co-host · London · A day on ambition, wealth and ownership for Africans in the UK',h:'https://luma.com/a5kscpbi'},
  {d:'Aug 2026',tag:'Podcast',t:'Moving Abroad, the African Immigrant Dream and the Danger of Getting Comfortable',o:"Let's Have Drinks · with Aisha Hussaini",h:'https://open.spotify.com/episode/4FijtPd9hEH7PtALek1MNs'},
  {d:'Jul 2026',tag:'Hosting',t:'Real Estate, Real Returns? Practical Routes into Property Investing',o:'Society Girl Capital · with Bayo and Seun Arowolo',h:'https://luma.com/gqsg6lbr'},
  {d:'Jul 2026',tag:'Press',t:'Meet the Team Behind Stake Summit',o:'Stake Summit',h:'https://x.com/thestakesummit/status/2074878255908172005'},
